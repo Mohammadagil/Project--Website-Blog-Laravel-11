@@ -1,0 +1,14 @@
+/* @import url("https://rsms.me/inter/inter.css");
+@import "tailwindcss";
+/* === Custom Theme === */
+/* @theme {
+  --font-sans: "Inter var", sans-serif;
+} * */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* sembunyikan elemen ber-x-cloak sampai Alpine ready */
+[x-cloak] { display: none !important; }
+

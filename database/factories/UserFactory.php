@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends \Illuminate\Database\Eloquent\Fdactories\Factory<\App\Models\User>
  */
 class UserFactory extends Factory
 {
@@ -19,15 +19,19 @@ class UserFactory extends Factory
     /**
      * Define the model's default state.
      *
-     * @return array<string, mixed>
+     * @return array<string, mixe>
      */
     public function definition(): array
     {
         return [
             'name' => fake()->name(),
+            'username' => fake()->unique()->username(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            // $a = $a ? $a : $b; ternary operator
+            // $a = $a ?: $b; elvis operator
+            // $a ??= $b; null coalescing operator
             'remember_token' => Str::random(10),
         ];
     }
